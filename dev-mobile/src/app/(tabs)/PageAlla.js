@@ -1,4 +1,4 @@
-import { Text, View, FlatList, Image, ActivityIndicator, Pressable } from "react-native";
+import { Text, View, FlatList, Image, ActivityIndicator, Pressable, TextInput} from "react-native";
 import {useState, useEffect} from 'react'; 
 import {router} from "expo-router";
 import { getMovies } from '../data/api';
@@ -8,23 +8,22 @@ const URL = 'https://projet-devmobiledb.onrender.com';
 
 export default function AccueilScreen() {
   
-  const [movies, setMovies] = useState (null); // catalogue
+ const [movies, setMovies] = useState (null); // catalogue
   // const [loading, setLoading]= useState(true) //true tant que API na pas repondu
+  const [search, setSearch] = useState("");
 
-
-  useEffect (() => {
-    async function charger () {
-      try {
-  const data = await getMovies();
-  console.log("1", data[0]);
-  setMovies(data);
-} catch (error) {
-  console.error("Erreur api", error);
-}
-
+  useEffect(() => {
+  async function charger() {
+    try {
+      const data = await getMovies();
+      console.log("1", data[0]);
+      setMovies(data);
+    } catch (error) {
+      console.error("Erreur api", error);
     }
+  }
 
-    charger ();
+  charger();
 
   },[]);
 
@@ -32,12 +31,20 @@ export default function AccueilScreen() {
     return <ActivityIndicator size= "large" style={{flex:1}}/>
   }
 
+  const filter = movies.filter((item) =>
+  item.name.toLowerCase().includes(search.toLowerCase())
+);
 
   return (
     <View style={{flex:1}}>
+      <TextInput 
+      placeholder="Rechercher un movie ou une TV Show"
+      value={search}
+      onChangeText={setSearch}
+      />
       <FlatList
-        data={movies}
-        keyExtractor={(item) => String(item.id || index )}
+        data={filter}
+        keyExtractor={(item, index) => String(item.id || index )}
         
         ListHeaderComponent = {
           <View>
