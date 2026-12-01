@@ -1,4 +1,4 @@
-import { Text, View, FlatList, Image, ActivityIndicator, Pressable } from "react-native";
+import { Text, View, FlatList, Image, ActivityIndicator, Pressable, TextInput } from "react-native";
 import {useState, useEffect} from 'react'; 
 import {router} from "expo-router";
 import {getMovies} from './data/api'
@@ -11,7 +11,7 @@ export default function Index() {
 
   const [movies, setMovies] = useState (null); // catalogue
   // const [loading, setLoading]= useState(true) //true tant que API na pas repondu
-
+  const [search, setSearch] = useState("");
 
   useEffect (() => {
     async function charger () {
@@ -34,12 +34,20 @@ export default function Index() {
     return <ActivityIndicator size= "large" style={{flex:1}}/>
   }
 
+  const filter = movies.filter((item) =>
+  item.name.toLowerCase().includes(search.toLowerCase())
+);
 
   return (
     <View style={{flex:1}}>
+      <TextInput 
+      placeholder="Rechercher un movie ou une TV Show"
+      value={search}
+      onChangeText={setSearch}
+      />
       <FlatList
-        data={movies}
-        keyExtractor={(item) => String(item.id || index )}
+        data={filter}
+        keyExtractor={(item, index) => String(item.id || index )}
         
         ListHeaderComponent = {
           <View>
