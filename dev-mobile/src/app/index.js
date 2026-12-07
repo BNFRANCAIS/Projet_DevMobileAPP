@@ -55,14 +55,11 @@ export default function Index() {
           </View>
         }
         renderItem={({item})=> (
-          <Pressable
-            onPress = {() => {
-              console.log("film cliqué", item.title);
-             // faire router ici 
-            }}
-            >
-              <MovieCard title= {item.name} image={`${URL}${item.imageUrl}`} tag={item.tag} description={item.description}/>
-            </Pressable>
+          <Pressable onPress = {() => router.push(`/movie/${item.id}`)}>
+            <MovieCard title= {item.name} image={`${URL}${item.imageUrl}`} tag={item.tag} description={item.description}/>
+
+          
+          </Pressable>
         )} 
         
       
