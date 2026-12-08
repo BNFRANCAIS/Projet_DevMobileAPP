@@ -87,7 +87,6 @@ export default function Infini() {
     <View style={style.main}>
       <Text style={style.Title}>Mode Infini</Text>
       <Text>Score : {score}</Text>
-      <Text>{currentMovie.name}</Text>
       <Image
         key={currentMovie.id}
         source={{ uri: `${URL}${currentMovie.imageUrl}` }}
