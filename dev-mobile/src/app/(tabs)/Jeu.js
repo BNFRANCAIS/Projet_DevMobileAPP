@@ -1,5 +1,6 @@
 import { View, Text } from "react-native";
 import GameView from '../../components/GameView.tsx';
+import {router} from "expo-router"; 
 
 export default function AccueilScreen() {
   return (
