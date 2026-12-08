@@ -11,12 +11,7 @@ export default function Accueil() {
       {/* Titre */}
       <Text style={styles.title}>T'as la ref ?</Text>
 
-      {/* Visuel principal (remplace l'URI par ton image locale dans assets/images/) */}
-      <Image
-        source={require('../../../assets/images/icon.png')}
-        style={styles.bannerImage}
-        resizeMode="contain"
-      />
+    
 
       {/* Bouton vers l'onglet 3 : Sélection du mode de jeu */}
       <TouchableOpacity
