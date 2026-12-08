@@ -26,18 +26,15 @@ export default function Infini() {
   const [answer, setAnswer] = useState("");
   const [index, setindex] = useState(0);
   const [message, setMessage] = useState("");
-  const [history, setHistory] = useState<Movie[]>([]);
   const [score, setScore] = useState(0);
-  const [currentMovie, setCurrentMovie] = useState<Movie | null>(null);
+  null;
 
   useEffect(() => {
     async function charger() {
       try {
         const data = await getMovies();
-        setMovies(data);
-        if (data && data.length > 0) {
-          tirerFilmAleatoire(data);
-        }
+        const random = [...data].sort(() => Math.random() - 0.5);
+        setMovies(random);
       } catch (error) {
         console.error("Erreur api", error);
       }
@@ -46,47 +43,36 @@ export default function Infini() {
     charger();
   }, []);
 
-  const tirerFilmAleatoire = (catalogueActuel = movies) => {
-    if (!catalogueActuel) return;
+  if (!movies) {
+    return <ActivityIndicator size="large" style={{ flex: 1 }} />;
+  }
 
-    let availableMovies = catalogueActuel.filter(
-      (movie) => !history.some((h) => h.id === movie.id),
-    );
+  const currentMovie = movies[index];
 
-    if (availableMovies.length === 0) {
-      setHistory([]);
-      availableMovies = catalogueActuel;
-    }
-
-    const randomIndex = Math.floor(Math.random() * availableMovies.length);
-    const selected = availableMovies[randomIndex];
-
-    setHistory((prev) => [...prev, selected]);
-    setCurrentMovie(selected);
-  };
   function valider() {
-    if (
-      answer.trim().toLowerCase() === currentMovie?.name.toLocaleLowerCase()
-    ) {
+    if (!movies) return;
+
+    if (answer.trim().toLowerCase() === currentMovie.name.toLocaleLowerCase()) {
       setScore(score + 1);
       setMessage("t'es en fire! ");
     } else {
-      setMessage(`peut faire mieux, c'etait : ${currentMovie?.name}`);
+      setMessage(`peut faire mieux, c'etait : ${currentMovie.name}`);
     }
     setAnswer("");
-    setindex(index + 1);
-    tirerFilmAleatoire();
-  }
 
-  // 2. Placé ici (dans le composant, pas dans la fonction de tirage)
-  if (!currentMovie) {
-    return <ActivityIndicator size="large" style={{ flex: 1 }} />;
+    if (index + 1 >= movies.length) {
+      setMovies([...movies].sort(() => Math.random() - 0.5));
+      setindex(0);
+    } else {
+      setindex(index + 1);
+    }
   }
 
   return (
     <View style={style.main}>
       <Text style={style.Title}>Mode Infini</Text>
       <Text>Score : {score}</Text>
+      <Text>{index}</Text>
       <Image
         key={currentMovie.id}
         source={{ uri: `${URL}${currentMovie.imageUrl}` }}
@@ -111,6 +97,7 @@ export default function Infini() {
       <Pressable onPress={valider}>
         <Text>Valider</Text>
       </Pressable>
+      <Text>{message}</Text>
     </View>
   );
 }
