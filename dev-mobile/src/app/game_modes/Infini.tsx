@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
-import { Text, TextInput, View, Image, ActivityIndicator } from "react-native";
+import {
+  Text,
+  TextInput,
+  View,
+  Image,
+  ActivityIndicator,
+  Pressable,
+} from "react-native";
 import { getMovies } from "../data/api";
 import style from "../style/style";
 
@@ -16,8 +23,11 @@ export default function Infini() {
   }
 
   const [movies, setMovies] = useState<Movie[] | null>(null);
-  const [answer, setAnswer] = useState<string>("");
+  const [answer, setAnswer] = useState("");
+  const [index, setindex] = useState(0);
+  const [message, setMessage] = useState("");
   const [history, setHistory] = useState<Movie[]>([]);
+  const [score, setScore] = useState(0);
   const [currentMovie, setCurrentMovie] = useState<Movie | null>(null);
 
   useEffect(() => {
@@ -54,6 +64,19 @@ export default function Infini() {
     setHistory((prev) => [...prev, selected]);
     setCurrentMovie(selected);
   };
+  function valider() {
+    if (
+      answer.trim().toLowerCase() === currentMovie?.name.toLocaleLowerCase()
+    ) {
+      setScore(score + 1);
+      setMessage("t'es en fire! ");
+    } else {
+      setMessage(`peut faire mieux, c'etait : ${currentMovie?.name}`);
+    }
+    setAnswer("");
+    setindex(index + 1);
+    tirerFilmAleatoire();
+  }
 
   // 2. Placé ici (dans le composant, pas dans la fonction de tirage)
   if (!currentMovie) {
@@ -63,13 +86,15 @@ export default function Infini() {
   return (
     <View style={style.main}>
       <Text style={style.Title}>Mode Infini</Text>
-      <Text>Score</Text>
+      <Text>Score : {score}</Text>
       <Text>{currentMovie.name}</Text>
       <Image
         key={currentMovie.id}
         source={{ uri: `${URL}${currentMovie.imageUrl}` }}
         style={style.Image}
-        onError={(e) => console.log("Erreur de chargement de l'image", e.nativeEvent.error)}
+        onError={(e) =>
+          console.log("Erreur de chargement de l'image", e.nativeEvent.error)
+        }
       />
 
       <TextInput
@@ -84,6 +109,9 @@ export default function Infini() {
           backgroundColor: "#fff",
         }}
       />
+      <Pressable onPress={valider}>
+        <Text>Valider</Text>
+      </Pressable>
     </View>
   );
 }
