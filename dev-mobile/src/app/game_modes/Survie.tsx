@@ -33,11 +33,15 @@ export default function ModeSurvie() {
 
   // 2. Aller vers l'écran Game Over
   const finirPartie = (scoreFinal: number, nbFilmsJoues: number) => {
-  router.replace({
-    pathname: '/game_over',
-    params: { score: String(scoreFinal), total: String(nbFilmsJoues) },
-  });
-};
+    router.replace({
+      pathname: '/game_over',
+      params: { 
+        score: scoreFinal, 
+        total: nbFilmsJoues, 
+        mode: 'Survie' 
+      }
+    });
+  };
 
   // 3. Passer au film suivant (ou arrêter si plus de vies / plus de films)
   const tourSuivant = (nouveauScore: number, nouvellesVies: number) => {

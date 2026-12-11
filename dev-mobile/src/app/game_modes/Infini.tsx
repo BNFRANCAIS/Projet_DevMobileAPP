@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import { getMovies } from "../data/api";
 import style from "../style/style";
+import { useRouter } from "expo-router";
 
 // 1. Indispensable pour construire le lien de l'image
 const URL = "https://projet-devmobiledb.onrender.com";
@@ -21,13 +22,13 @@ export default function Infini() {
     tag: string;
     description?: string;
   }
-
+  const router = useRouter();
   const [movies, setMovies] = useState<Movie[] | null>(null);
   const [answer, setAnswer] = useState("");
   const [index, setindex] = useState(0);
   const [message, setMessage] = useState("");
   const [score, setScore] = useState(0);
-  null;
+  const [totalJoues, setTotalJoues] = useState(0);
 
   useEffect(() => {
     async function charger() {
@@ -58,6 +59,7 @@ export default function Infini() {
     } else {
       setMessage(`peut faire mieux, c'etait : ${currentMovie.name}`);
     }
+    setTotalJoues(totalJoues + 1);
     setAnswer("");
 
     if (index + 1 >= movies.length) {
@@ -94,9 +96,21 @@ export default function Infini() {
           backgroundColor: "#fff",
         }}
       />
-      <Pressable onPress={valider}>
-        <Text>Valider</Text>
-      </Pressable>
+      <View>
+        <Pressable onPress={valider}>
+          <Text>Valider</Text>
+        </Pressable>
+        <Pressable
+          onPress={() =>
+            router.replace({
+              pathname: "/game_over",
+              params: { score, total:totalJoues, mode: "Infini" },
+            })
+          }
+        >
+          <Text>Finir la tentative</Text>
+        </Pressable>
+      </View>
       <Text>{message}</Text>
     </View>
   );

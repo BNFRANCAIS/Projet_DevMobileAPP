@@ -5,18 +5,26 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function GameOver() {
   const router = useRouter();
-  const { score = '0', total = '0' } = useLocalSearchParams<{ score?: string; total?: string }>();
+  // 1. On récupère le paramètre "mode" (avec 'Classique' par défaut par sécurité)
+  const { score = '0', total = '0', mode = 'classique' } = useLocalSearchParams<{
+    score?: string;
+    total?: string;
+    mode?: string;
+  }>();
+  
   const [record, setRecord] = useState(Number(score));
 
   useEffect(() => {
     const gererRecord = async () => {
-      const ancienRecord = await AsyncStorage.getItem('record_survie');
+      //Permet aussi de séparer les records par mode
+      const cleRecord = `record_${mode.toLowerCase()}`;
+      const ancienRecord = await AsyncStorage.getItem(cleRecord);
       const meilleur = Math.max(Number(score), Number(ancienRecord || 0));
-      await AsyncStorage.setItem('record_survie', String(meilleur));
+      await AsyncStorage.setItem(cleRecord, String(meilleur));
       setRecord(meilleur);
     };
     gererRecord();
-  }, [score]);
+  }, [score, mode]);
 
   return (
     <View style={styles.page}>
@@ -31,7 +39,8 @@ export default function GameOver() {
       <View style={styles.ligneBoutons}>
         <TouchableOpacity
           style={styles.boutonRejouer}
-          onPress={() => router.replace('/game_modes/Survie' as any)}
+          // 2. Redirection dynamique vers le bon fichier dans game_modes
+          onPress={() => router.replace(`/game_modes/${mode}` as any)}
         >
           <Text style={styles.texteNoir}>Rejouer</Text>
         </TouchableOpacity>

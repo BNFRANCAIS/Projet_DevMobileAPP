@@ -85,6 +85,16 @@ export default function classique (){
             <Pressable onPress = {valider}>
                 <Text>Valider</Text>
             </Pressable>
+            <Pressable
+          onPress={() =>
+            router.replace({
+              pathname: "/game_over",
+              params: { score, total:20 ,mode: "classique" },
+            })
+          }
+        >
+          <Text>Finir la tentative</Text>
+        </Pressable>
 
             <Text> {message}</Text>
 
