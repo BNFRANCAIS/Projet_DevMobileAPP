@@ -26,7 +26,7 @@ export default function GameView() {
       <View style={style.card}>
         <Pressable
           style={style.Title}
-          onPress={() => router.push("/game_modes/Infini")}
+          onPress={() => router.push("/game_modes/Survie")}
         >
           <Text>Survie</Text>
         </Pressable>
