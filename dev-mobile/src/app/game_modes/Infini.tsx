@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
-import { Text, TextInput, View, Image, ActivityIndicator } from "react-native";
+import {
+  Text,
+  TextInput,
+  View,
+  Image,
+  ActivityIndicator,
+  Pressable,
+} from "react-native";
 import { getMovies } from "../data/api";
 import style from "../style/style";
 
@@ -16,18 +23,18 @@ export default function Infini() {
   }
 
   const [movies, setMovies] = useState<Movie[] | null>(null);
-  const [answer, setAnswer] = useState<string>("");
-  const [history, setHistory] = useState<Movie[]>([]);
-  const [currentMovie, setCurrentMovie] = useState<Movie | null>(null);
+  const [answer, setAnswer] = useState("");
+  const [index, setindex] = useState(0);
+  const [message, setMessage] = useState("");
+  const [score, setScore] = useState(0);
+  null;
 
   useEffect(() => {
     async function charger() {
       try {
         const data = await getMovies();
-        setMovies(data);
-        if (data && data.length > 0) {
-          tirerFilmAleatoire(data);
-        }
+        const random = [...data].sort(() => Math.random() - 0.5);
+        setMovies(random);
       } catch (error) {
         console.error("Erreur api", error);
       }
@@ -36,40 +43,43 @@ export default function Infini() {
     charger();
   }, []);
 
-  const tirerFilmAleatoire = (catalogueActuel = movies) => {
-    if (!catalogueActuel) return;
-
-    let availableMovies = catalogueActuel.filter(
-      (movie) => !history.some((h) => h.id === movie.id),
-    );
-
-    if (availableMovies.length === 0) {
-      setHistory([]);
-      availableMovies = catalogueActuel;
-    }
-
-    const randomIndex = Math.floor(Math.random() * availableMovies.length);
-    const selected = availableMovies[randomIndex];
-
-    setHistory((prev) => [...prev, selected]);
-    setCurrentMovie(selected);
-  };
-
-  // 2. Placé ici (dans le composant, pas dans la fonction de tirage)
-  if (!currentMovie) {
+  if (!movies) {
     return <ActivityIndicator size="large" style={{ flex: 1 }} />;
+  }
+
+  const currentMovie = movies[index];
+
+  function valider() {
+    if (!movies) return;
+
+    if (answer.trim().toLowerCase() === currentMovie.name.toLocaleLowerCase()) {
+      setScore(score + 1);
+      setMessage("t'es en fire! ");
+    } else {
+      setMessage(`peut faire mieux, c'etait : ${currentMovie.name}`);
+    }
+    setAnswer("");
+
+    if (index + 1 >= movies.length) {
+      setMovies([...movies].sort(() => Math.random() - 0.5));
+      setindex(0);
+    } else {
+      setindex(index + 1);
+    }
   }
 
   return (
     <View style={style.main}>
       <Text style={style.Title}>Mode Infini</Text>
-      <Text>Score</Text>
-      <Text>{currentMovie.name}</Text>
+      <Text>Score : {score}</Text>
+      <Text>{index}</Text>
       <Image
         key={currentMovie.id}
         source={{ uri: `${URL}${currentMovie.imageUrl}` }}
         style={style.Image}
-        onError={(e) => console.log("Erreur de chargement de l'image", e.nativeEvent.error)}
+        onError={(e) =>
+          console.log("Erreur de chargement de l'image", e.nativeEvent.error)
+        }
       />
 
       <TextInput
@@ -84,6 +94,10 @@ export default function Infini() {
           backgroundColor: "#fff",
         }}
       />
+      <Pressable onPress={valider}>
+        <Text>Valider</Text>
+      </Pressable>
+      <Text>{message}</Text>
     </View>
   );
 }
