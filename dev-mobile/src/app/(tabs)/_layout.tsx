@@ -19,7 +19,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="PageAlla"
         options={{
-          title: "Films",
+          title: "Films/Séries",
           tabBarIcon: () => <Text style={{ fontSize: 20 }}>🫪</Text>,
         }}
       />
