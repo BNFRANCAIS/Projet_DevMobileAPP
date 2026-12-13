@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Image, Text, View } from "react-native";
+import { ActivityIndicator, Image, Text, ScrollView } from "react-native";
 import style from "../style/style";
 
 const URL = 'https://projet-devmobiledb.onrender.com';
@@ -24,7 +24,10 @@ export default function cardInfo() {
     }
 
     return (
-        <View style={style.page}>
+        <ScrollView 
+            style={{ flex: 1, backgroundColor: "#0F0F13" }} 
+            contentContainerStyle={[style.container, { gap: 25 }]}
+        >
             <Text style={style.title}> {movie.title}</Text>
             <Image
                 source={{uri : `${URL}${movie.imageUrl}`}}
@@ -33,6 +36,6 @@ export default function cardInfo() {
             <Text style={style.Title}> {movie.name}</Text>
             <Text style={style.texteAccent}>{movie.tag}</Text>
             <Text style={style.texteStandard}>{movie.description}</Text>
-        </View>
+        </ScrollView>
     );
 }

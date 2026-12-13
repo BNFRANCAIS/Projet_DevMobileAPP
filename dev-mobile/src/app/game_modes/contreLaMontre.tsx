@@ -48,8 +48,15 @@ export default function contreLaMontre() {
     if (temps <= 0) {
       setMessage(`Time's over, c'était; ${questions[index].name}`);
       setAnswer("");
-      setindex(index + 1);
-      setTemps(duree);
+      if (index + 1 >= questions.length) {
+        router.replace({
+          pathname: "/game_over",
+          params: { score, total: questions.length, mode: "contreLaMontre" },
+        });
+      } else {
+        setindex(index + 1);
+        setTemps(duree);
+      }
       return;
     }
 
@@ -92,28 +99,39 @@ export default function contreLaMontre() {
   }
 
   if (index >= questions.length) {
-    return (
-      <View style={style.main}>
-        <Text style={style.Title}> Game Over </Text>
-        <Text style={style.texteStandard}>
-          score : {score} / {questions.length}
-        </Text>
-      </View>
-    );
+    return null;
   }
 
   const movie = questions[index];
 
   function valider() {
-    if (answer.trim().toLowerCase() === movie.name.toLocaleLowerCase()) {
-      setScore(score + 1);
+    if (!questions) return;
+
+    const estCorrect =
+      answer.trim().toLowerCase() === movie.name.toLocaleLowerCase();
+    const nouveauScore = estCorrect ? score + 1 : score;
+
+    if (estCorrect) {
+      setScore(nouveauScore);
       setMessage("t'es en fire! ");
     } else {
       setMessage(`peut faire mieux, c'etait : ${movie.name}`);
     }
     setAnswer("");
-    setindex(index + 1);
-    setTemps(duree);
+
+    if (index + 1 >= questions.length) {
+      router.replace({
+        pathname: "/game_over",
+        params: {
+          score: nouveauScore,
+          total: questions.length,
+          mode: "contreLaMontre",
+        },
+      });
+    } else {
+      setindex(index + 1);
+      setTemps(duree);
+    }
   }
 
   return (
@@ -151,7 +169,7 @@ export default function contreLaMontre() {
         onPress={() =>
           router.replace({
             pathname: "/game_over",
-            params: { score, total: 20, mode: "classique" },
+            params: { score, total: 20, mode: "contreLaMontre" },
           })
         }
       >
