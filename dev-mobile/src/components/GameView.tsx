@@ -27,7 +27,15 @@ export default function GameView() {
       </View>
 
 
+      <View style={style.card}>
+        <Pressable onPress={() => router.push("/game_modes/contreLaMontre")}>
+          <Text>Contre la montre</Text>
+        </Pressable>
+      </View>
+
+
 
     </View>
   );
 }
+
