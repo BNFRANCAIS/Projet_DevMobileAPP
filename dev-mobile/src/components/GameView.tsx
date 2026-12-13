@@ -18,15 +18,15 @@ export default function GameView() {
       </View>
 
       <View style={style.card}>
-        <Pressable onPress={() => router.push("/game_modes/classique")}>
-          <Text>Classique</Text>
+        <Pressable style={style.Title} onPress={() => router.push("/game_modes/classique")}>
+          <Text style={style.texteBlanc}>Classique</Text>
         </Pressable>
       </View>
 
 
       <View style={style.card}>
-        <Pressable onPress={() => router.push("/game_modes/contreLaMontre")}>
-          <Text>Contre la montre</Text>
+        <Pressable style={style.Title} onPress={() => router.push("/game_modes/contreLaMontre")}>
+          <Text style={style.texteBlanc}>Contre la montre</Text>
         </Pressable>
       </View>
 
@@ -38,14 +38,6 @@ export default function GameView() {
           onPress={() => router.push("/game_modes/Survie")}
         >
           <Text style={style.texteBlanc}>Survie</Text>
-        </Pressable>
-      </View>
-      <View style={style.card}>
-        <Pressable
-          style={style.Title}
-          onPress={() => router.push("/game_modes/Infini")}
-        >
-          <Text style={style.texteBlanc}>Contre la montre</Text>
         </Pressable>
       </View>
     </View>
