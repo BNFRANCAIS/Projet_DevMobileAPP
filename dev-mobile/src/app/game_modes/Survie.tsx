@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, Image, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import style from '../style/style';
 
@@ -81,8 +81,8 @@ export default function ModeSurvie() {
 
   if (chargement) {
     return (
-      <View style={styles.centre}>
-        <ActivityIndicator size="large" color="#F5C518" />
+      <View style={style.centre}>
+        <ActivityIndicator size="large" color="#7C3AED" />
       </View>
     );
   }
@@ -92,61 +92,43 @@ export default function ModeSurvie() {
   const imageUri = cheminImage.startsWith('http') ? cheminImage : `${URL}${cheminImage}`;
 
   return (
-    <View style={styles.ecran}>
-      <View style={styles.conteneur}>
-        {/* Haut : Cœurs et Score */}
-        <View style={styles.haut}>
-          <Text style={styles.texteHaut}>{'❤️'.repeat(vies)}</Text>
-          <Text style={styles.texteHaut}>Score : {score}</Text>
+    <View style={style.ecran}>
+      <View style={style.conteneur}>
+        <View style={style.haut}>
+          <Text style={style.texteHaut}>{'❤️'.repeat(vies)}</Text>
+          <Text style={style.texteHaut}>Score : {score}</Text>
         </View>
 
-        {/* Image du film au format 16:9 sans rognage */}
         <Image
           source={{ uri: imageUri }}
-          style={styles.image}
+          style={style.image}
           resizeMode="contain"
         />
 
         {/* Champ texte + bouton Valider */}
         <TextInput
-          style={styles.input}
+          style={style.input}
           placeholder="Nom du film..."
+          placeholderTextColor="#94A3B8"
           value={saisie}
           onChangeText={setSaisie}
           onSubmitEditing={valider}
         />
 
-        <TouchableOpacity style={styles.boutonValider} onPress={valider}>
-          <Text style={styles.texteBoutonNoir}>Valider</Text>
+        <TouchableOpacity style={style.boutonValider} onPress={valider}>
+          <Text style={style.texteBoutonNoir}>Valider</Text>
         </TouchableOpacity>
 
-        {/* Boutons Finir l'essai et Skip */}
-        <View style={styles.ligneBoutons}>
-          <TouchableOpacity style={styles.boutonFinir} onPress={() => finirPartie(score, index)}>
-            <Text style={styles.texteBoutonBlanc}>Finir l'essai</Text>
+        <View style={style.ligneBoutons}>
+          <TouchableOpacity style={style.boutonFinir} onPress={() => finirPartie(score, index)}>
+            <Text style={style.texteBoutonBlanc}>Finir l'essai</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.boutonSkip} onPress={passer}>
-            <Text style={styles.texteBoutonBlanc}>Skip (-1 ❤️)</Text>
+          <TouchableOpacity style={style.boutonSkip} onPress={passer}>
+            <Text style={style.texteBoutonBlanc}>Skip (-1 ❤️)</Text>
           </TouchableOpacity>
         </View>
       </View>
     </View>
   );
-}
-
-const styles = StyleSheet.create({
-  ecran: { flex: 1, backgroundColor: '#FFF', justifyContent: 'center', padding: 20 },
-  conteneur: { width: '100%', maxWidth: 500, alignSelf: 'center', gap: 15 },
-  centre: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  haut: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 5 },
-  texteHaut: { fontSize: 20, fontWeight: 'bold' },
-  image: { width: '100%', aspectRatio: 16 / 9, borderRadius: 12, backgroundColor: '#111' },
-  input: { borderWidth: 1, borderColor: '#CCC', borderRadius: 10, padding: 14, fontSize: 16 },
-  boutonValider: { backgroundColor: '#F5C518', padding: 14, borderRadius: 10, alignItems: 'center' },
-  ligneBoutons: { flexDirection: 'row', gap: 10 },
-  boutonFinir: { flex: 1, backgroundColor: '#D32F2F', padding: 14, borderRadius: 10, alignItems: 'center' },
-  boutonSkip: { flex: 1, backgroundColor: '#333', padding: 14, borderRadius: 10, alignItems: 'center' },
-  texteBoutonNoir: { fontWeight: 'bold', fontSize: 16, color: '#000' },
-  texteBoutonBlanc: { fontWeight: 'bold', fontSize: 15, color: '#FFF' },
-});
+};

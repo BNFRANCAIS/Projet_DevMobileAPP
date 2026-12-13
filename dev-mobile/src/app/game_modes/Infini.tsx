@@ -11,7 +11,6 @@ import { getMovies } from "../data/api";
 import style from "../style/style";
 import { useRouter } from "expo-router";
 
-// 1. Indispensable pour construire le lien de l'image
 const URL = "https://projet-devmobiledb.onrender.com";
 
 export default function Infini() {
@@ -40,12 +39,11 @@ export default function Infini() {
         console.error("Erreur api", error);
       }
     }
-
     charger();
   }, []);
 
   if (!movies) {
-    return <ActivityIndicator size="large" style={{ flex: 1 }} />;
+    return <ActivityIndicator size="large" color="#7C3AED" style={style.centre} />;
   }
 
   const currentMovie = movies[index];
@@ -69,12 +67,11 @@ export default function Infini() {
       setindex(index + 1);
     }
   }
-
   return (
     <View style={style.main}>
       <Text style={style.Title}>Mode Infini</Text>
-      <Text>Score : {score}</Text>
-      <Text>{index}</Text>
+      <Text style={style.texteAccent}>Score : {score}</Text>
+      <Text style={style.texteSecondaire}>{index}</Text>
       <Image
         key={currentMovie.id}
         source={{ uri: `${URL}${currentMovie.imageUrl}` }}
@@ -83,35 +80,35 @@ export default function Infini() {
           console.log("Erreur de chargement de l'image", e.nativeEvent.error)
         }
       />
-
       <TextInput
         placeholder="Tape le nom du film..."
+        placeholderTextColor="#94A3B8"
         value={answer}
         onChangeText={setAnswer}
-        style={{
-          borderWidth: 1,
-          padding: 8,
-          marginVertical: 12,
-          width: "80%",
-          backgroundColor: "#fff",
-        }}
+        style={style.input}
       />
-      <View>
-        <Pressable onPress={valider}>
-          <Text>Valider</Text>
+      <View style={style.ligneBoutons}>
+        <Pressable
+          style={[style.boutonValider, { width: "48%", flex: 0, justifyContent: "center" }]}
+          onPress={valider}
+        >
+          <Text style={style.texteBoutonBlanc}>Valider</Text>
         </Pressable>
         <Pressable
+          style={[style.boutonFinir, { width: "48%", flex: 0, justifyContent: "center" }]}
           onPress={() =>
             router.replace({
               pathname: "/game_over",
-              params: { score, total:totalJoues, mode: "Infini" },
+              params: { score, total: totalJoues, mode: "Infini" },
             })
           }
         >
-          <Text>Finir la tentative</Text>
+          <Text style={[style.texteBoutonBlanc, { textAlign: "center" }]}>
+            Finir la tentative
+          </Text>
         </Pressable>
       </View>
-      <Text>{message}</Text>
+      <Text style={style.texteStandard}>{message}</Text>
     </View>
   );
 }

@@ -1,6 +1,7 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Image, Text, View } from "react-native";
+import style from "../style/style";
 
 const URL = 'https://projet-devmobiledb.onrender.com';
 const API = `${URL}/api/items`;
@@ -14,25 +15,24 @@ export default function cardInfo() {
             const reponse = await fetch(API);
             const data = await reponse.json();
             setMovie(data.find((f) => String(f.id) === id))
-
         }
         charger();
     }, [id]);
 
     if (!movie) {
-        return <ActivityIndicator size="large" style={{ flex: 1 }} />
+        return <ActivityIndicator size="large" color="#7C3AED" style={style.centre} />
     }
 
     return (
-        <View style={{ flex: 1, alignItems: "center", padding: 24 }}>
-            <Text > {movie.title}</Text>
+        <View style={style.page}>
+            <Text style={style.title}> {movie.title}</Text>
             <Image
                 source={{uri : `${URL}${movie.imageUrl}`}}
-                style={{ width: 200, height: 300, marginRight: 12 }} />
+                style={[style.Image, { width: 200, height: 300 }]} />
 
-            <Text > {movie.name}</Text>
-            <Text>{movie.tag}</Text>
-            <Text>{movie.description}</Text>
+            <Text style={style.Title}> {movie.name}</Text>
+            <Text style={style.texteAccent}>{movie.tag}</Text>
+            <Text style={style.texteStandard}>{movie.description}</Text>
         </View>
     );
 }

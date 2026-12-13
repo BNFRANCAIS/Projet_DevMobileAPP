@@ -15,7 +15,6 @@ interface Movie {
   description?: string;
 }
 
-
 export default function classique (){
     const [questions, setQuestions] = useState <Movie [] | null>(null);
     const [index, setindex] = useState (0);
@@ -28,26 +27,20 @@ export default function classique (){
             const data = await getMovies();
             const random = [...data].sort(() => Math.random ()-0.5);
             setQuestions (random.slice (0, NB_QUESTIONS)); 
-
         }
-
         charger();
-
     }, []); 
         
    if (!questions){
-    return <ActivityIndicator size = "large" style = {{flex:1}}/>
+    return <ActivityIndicator size = "large" color="#7C3AED" style = {style.centre}/>
    }
-
 
    if (index >= questions.length){
     return (
         <View style={style.main}>
         <Text style = {style.Title }> Game Over </Text>
-            <Text>score : {score} / {questions.length}</Text>
-            
+            <Text style={style.texteStandard}>score : {score} / {questions.length}</Text>
         </View>
-    
     );
    }
 
@@ -59,7 +52,6 @@ export default function classique (){
         setMessage ("t'es en fire! "); 
     }else { 
             setMessage (`peut faire mieux, c'etait : ${movie.name}`);
-
         } setAnswer ("");
         setindex(index+1);
     }
@@ -67,7 +59,7 @@ export default function classique (){
         <View style = {style.main}>
             
             <Text style = {style.Title}> Mode Classique </Text>
-            <Text> {index + 1}/{questions.length} . score : {score}</Text>
+            <Text style={style.texteAccent}> {index + 1}/{questions.length} . score : {score}</Text>
 
             <Image 
             key= {movie.id}
@@ -76,39 +68,29 @@ export default function classique (){
             />
 
             <TextInput
+                style={style.input}
                 placeholder= "tapez le nom"
+                placeholderTextColor="#94A3B8"
                 value = {answer}
                 onChangeText = {setAnswer}
-
             />
 
-            <Pressable onPress = {valider}>
-                <Text>Valider</Text>
+            <Pressable style={style.boutonValider} onPress = {valider}>
+                <Text style={style.texteBoutonBlanc}>Valider</Text>
             </Pressable>
             <Pressable
-          onPress={() =>
-            router.replace({
-              pathname: "/game_over",
-              params: { score, total:20 ,mode: "classique" },
-            })
-          }
-        >
-          <Text>Finir la tentative</Text>
-        </Pressable>
+              style={[style.boutonFinir, { flex: 0, width: "100%" }]}
+              onPress={() =>
+                router.replace({
+                  pathname: "/game_over",
+                  params: { score, total:20 ,mode: "classique" },
+                })
+              }
+            >
+              <Text style={style.texteBoutonBlanc}>Finir la tentative</Text>
+            </Pressable>
 
-            <Text> {message}</Text>
-
-
+            <Text style={style.texteStandard}> {message}</Text>
         </View>
     )
-   }
-
-
-
-
-
-
-
-
-
-
+}

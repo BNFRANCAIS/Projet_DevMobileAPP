@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import style from '../app/style/style';
 
 export default function GameOver() {
   const router = useRouter();
@@ -27,45 +28,31 @@ export default function GameOver() {
   }, [score, mode]);
 
   return (
-    <View style={styles.page}>
-      <Text style={styles.titre}>GAME OVER</Text>
+    <View style={style.page}>
+      <Text style={style.titre}>GAME OVER</Text>
 
-      <View style={styles.carte}>
-        <Text style={styles.label}>Score</Text>
-        <Text style={styles.score}>{score} / {total}</Text>
-        <Text style={styles.record}>Meilleur score : {record}</Text>
+      <View style={style.carte}>
+        <Text style={style.label}>Score</Text>
+        <Text style={style.score}>{score} / {total}</Text>
+        <Text style={style.record}>Meilleur score : {record}</Text>
       </View>
 
-      <View style={styles.ligneBoutons}>
+      <View style={style.ligneBoutons}>
         <TouchableOpacity
-          style={styles.boutonRejouer}
+          style={style.boutonRejouer}
           // 2. Redirection dynamique vers le bon fichier dans game_modes
           onPress={() => router.replace(`/game_modes/${mode}` as any)}
         >
-          <Text style={styles.texteNoir}>Rejouer</Text>
+          <Text style={style.texteNoir}>Rejouer</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={styles.boutonAccueil}
+          style={style.boutonAccueil}
           onPress={() => router.replace('/(tabs)/Accueil')}
         >
-          <Text style={styles.texteBlanc}>Accueil</Text>
+          <Text style={style.texteBlanc}>Accueil</Text>
         </TouchableOpacity>
       </View>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#FFF', justifyContent: 'center', alignItems: 'center', padding: 24, gap: 25 },
-  titre: { fontSize: 36, fontWeight: 'bold', color: '#D32F2F' },
-  carte: { width: '85%', padding: 24, borderRadius: 14, backgroundColor: '#F5F5F5', alignItems: 'center', gap: 8 },
-  label: { fontSize: 18, color: '#555' },
-  score: { fontSize: 34, fontWeight: 'bold', color: '#000' },
-  record: { fontSize: 15, color: '#666' },
-  ligneBoutons: { flexDirection: 'row', width: '85%', gap: 12 },
-  boutonRejouer: { flex: 1, backgroundColor: '#F5C518', padding: 15, borderRadius: 10, alignItems: 'center' },
-  boutonAccueil: { flex: 1, backgroundColor: '#222', padding: 15, borderRadius: 10, alignItems: 'center' },
-  texteNoir: { fontWeight: 'bold', fontSize: 16, color: '#000' },
-  texteBlanc: { fontWeight: 'bold', fontSize: 16, color: '#FFF' },
-});
